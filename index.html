@@ -1,1171 +1,223 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>ANIIMS FAMILY</title>
-  <link rel="icon" href="Aniims family.jpg" type="image/gif/png/jpg">
-
-  <style>
-
-    /* =========================
-    RESET
-    ========================= */
-
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-    }
-
-    html{
-      scroll-behavior:smooth;
-    }
-
-    body{
-      font-family: Arial, Helvetica, sans-serif;
-      background:#040816;
-      color:#ffffff;
-      overflow-x:hidden;
-      position:relative;
-    }
-
-    a{
-      text-decoration:none;
-      color:inherit;
-    }
-
-    ul{
-      list-style:none;
-    }
-
-    button,
-    input{
-      font-family:inherit;
-    }
-
-    .container{
-      width:100%;
-      max-width:1400px;
-      margin:auto;
-      padding:0 28px;
-    }
-
-    /* =========================
-    ANIMATED BACKGROUND
-    ========================= */
-
-    .bg-grid{
-      position:fixed;
-      inset:0;
-
-      background-image:
-      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-
-      background-size:60px 60px;
-
-      z-index:-5;
-
-      mask-image:linear-gradient(to bottom, transparent, rgba(0,0,0,1));
-    }
-
-    .gradient-orb{
-      position:fixed;
-      border-radius:50%;
-      filter:blur(140px);
-      z-index:-4;
-      animation:float 10s ease-in-out infinite alternate;
-    }
-
-    .orb-1{
-      width:420px;
-      height:420px;
-      background:#00d0ff;
-      top:-120px;
-      left:-80px;
-      opacity:0.16;
-    }
-
-    .orb-2{
-      width:500px;
-      height:500px;
-      background:#8a2eff;
-      right:-120px;
-      bottom:-150px;
-      opacity:0.14;
-    }
-
-    .orb-3{
-      width:320px;
-      height:320px;
-      background:#00ffbf;
-      top:40%;
-      left:50%;
-      opacity:0.08;
-    }
-
-    @keyframes float{
-      from{
-        transform:translateY(0px) translateX(0px);
-      }
-      to{
-        transform:translateY(-30px) translateX(20px);
-      }
-    }
-
-    /* =========================
-    NAVBAR
-    ========================= */
-
-    .navbar{
-      position:fixed;
-      top:20px;
-      left:0;
-      width:100%;
-      z-index:1000;
-    }
-
-    .nav-wrapper{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-
-      padding:18px 24px;
-
-      border-radius:26px;
-
-      background:rgba(255,255,255,0.06);
-      border:1px solid rgba(255,255,255,0.08);
-
-      backdrop-filter:blur(24px);
-      -webkit-backdrop-filter:blur(24px);
-
-      box-shadow:
-      0 10px 40px rgba(0,0,0,0.25),
-      inset 0 1px 0 rgba(255,255,255,0.06);
-    }
-
-    .logo{
-      display:flex;
-      align-items:center;
-      gap:14px;
-
-      font-size:1.4rem;
-      font-weight:900;
-      letter-spacing:2px;
-    }
-
-    .logo-icon{
-      width:0px;
-      height:0px;
-
-      border-radius:14px;
-
-      background:linear-gradient(135deg,#00d0ff,#8a2eff);
-
-      display:flex;
-      align-items:center;
-      justify-content:center;
-
-      box-shadow:0 10px 30px rgba(0,208,255,0.35);
-    }
-
-    .nav-menu{
-      display:flex;
-      align-items:center;
-      gap:38px;
-    }
-
-    .nav-link{
-      position:relative;
-      color:#b6bfd2;
-      transition:0.3s ease;
-      font-size:0.95rem;
-    }
-
-    .nav-link:hover{
-      color:#ffffff;
-    }
-
-    .nav-link::after{
-      content:"";
-      position:absolute;
-      left:50%;
-      bottom:-12px;
-      transform:translateX(-50%);
-
-      width:0;
-      height:5px;
-
-      border-radius:30px;
-
-      background:linear-gradient(135deg,#00d0ff,#8a2eff);
-
-      transition:0.3s ease;
-    }
-
-    .nav-link:hover::after{
-      width:24px;
-    }
-
-    .nav-actions{
-      display:flex;
-      align-items:center;
-      gap:14px;
-    }
-
-    .glass-btn{
-      width:px;
-      height:px;
-
-      border-radius:px;
-
-      display:flex;
-      align-items:center;
-      justify-content:center;
-
-      background:rgba(255,255,255,0.05);
-      border:px solid rgba(255,255,255,0.08);
-
-      transition:0.3s ease;
-      cursor:pointer;
-    }
-
-    .glass-btn:hover{
-      transform:translateY(-4px);
-      background:rgba(255,255,255,0.12);
-    }
-
-    .primary-nav-btn{
-      padding:15px 26px;
-      border-radius:18px;
-
-      background:linear-gradient(135deg,#00d0ff,#8a2eff);
-
-      font-weight:700;
-
-      box-shadow:0 10px 30px rgba(0,208,255,0.25);
-
-      transition:0.3s ease;
-    }
-
-    .primary-nav-btn:hover{
-      transform:translateY(-4px) scale(1.03);
-    }
-
-    /* =========================
-    HAMBURGER
-    ========================= */
-
-    .hamburger{
-      display:none;
-      flex-direction:column;
-      gap:6px;
-      cursor:pointer;
-    }
-
-    .hamburger span{
-      width:28px;
-      height:3px;
-      border-radius:20px;
-      background:#ffffff;
-    }
-
-    /* =========================
-    HERO
-    ========================= */
-
-    .hero{
-      min-height:100vh;
-      display:flex;
-      align-items:center;
-      padding:170px 0 100px;
-      position:relative;
-    }
-
-    .hero-layout{
-      display:grid;
-      grid-template-columns:1.1fr 0.9fr;
-      gap:70px;
-      align-items:center;
-    }
-
-    .hero-badge{
-      display:inline-flex;
-      align-items:center;
-      gap:12px;
-
-      padding:12px 18px;
-
-      border-radius:50px;
-
-      background:rgba(255,255,255,0.05);
-      border:1px solid rgba(255,255,255,0.08);
-
-      backdrop-filter:blur(12px);
-
-      margin-bottom:30px;
-
-      color:#b8dfff;
-      font-size:0.92rem;
-    }
-
-    .pulse-dot{
-      width:10px;
-      height:10px;
-      border-radius:50%;
-      background:#00ffbf;
-      box-shadow:0 0 16px #00ffbf;
-
-      animation:pulse 1.5s infinite;
-    }
-
-    @keyframes pulse{
-      0%{
-        transform:scale(1);
-        opacity:1;
-      }
-      50%{
-        transform:scale(1.5);
-        opacity:0.5;
-      }
-      100%{
-        transform:scale(1);
-        opacity:1;
-      }
-    }
-
-    .hero-content h1{
-      font-size:6.5rem;
-      line-height:0.92;
-      letter-spacing:-4px;
-      margin-bottom:30px;
-      font-weight:900;
-    }
-
-    .hero-content h1 span{
-      background:linear-gradient(135deg,#00d0ff,#8a2eff,#00ffbf);
-      -webkit-background-clip:text;
-      -webkit-text-fill-color:transparent;
-    }
-
-    .hero-content p{
-      max-width:670px;
-      color:#b6bfd2;
-      font-size:1.05rem;
-      line-height:1.9;
-      margin-bottom:42px;
-    }
-
-    .hero-buttons{
-      display:flex;
-      gap:18px;
-      flex-wrap:wrap;
-    }
-
-    .hero-primary,
-    .hero-secondary{
-      padding:18px 32px;
-      border-radius:20px;
-
-      font-weight:700;
-
-      transition:0.3s ease;
-    }
-
-    .hero-primary{
-      background:linear-gradient(135deg,#00d0ff,#8a2eff);
-      box-shadow:0 10px 30px rgba(0,208,255,0.25);
-    }
-
-    .hero-primary:hover{
-      transform:translateY(-5px);
-    }
-
-    .hero-secondary{
-      background:rgba(255,255,255,0.05);
-      border:1px solid rgba(255,255,255,0.08);
-      backdrop-filter:blur(10px);
-    }
-
-    .hero-secondary:hover{
-      background:rgba(255,255,255,0.1);
-      transform:translateY(-5px);
-    }
-
-    /* =========================
-    DASHBOARD CARD
-    ========================= */
-
-    .dashboard-card{
-      position:relative;
-
-      padding:34px;
-
-      border-radius:34px;
-
-      background:rgba(255,255,255,0.06);
-      border:1px solid rgba(255,255,255,0.08);
-
-      backdrop-filter:blur(20px);
-
-      box-shadow:
-      0 20px 70px rgba(0,0,0,0.25),
-      inset 0 1px 0 rgba(255,255,255,0.06);
-
-      overflow:hidden;
-    }
-
-    .dashboard-card::before{
-      content:"";
-      position:absolute;
-      width:220px;
-      height:220px;
-      border-radius:50%;
-      background:#00d0ff;
-      filter:blur(100px);
-      opacity:0.14;
-      top:-60px;
-      right:-60px;
-    }
-
-    .dashboard-header{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      margin-bottom:30px;
-    }
-
-    .dashboard-header h3{
-      font-size:1.4rem;
-    }
-
-    .live-badge{
-      padding:5px 7px;
-      border-radius:50px;
-
-      background:rgba(0,255,191,0.12);
-      border:1px solid rgba(0,255,191,0.18);
-
-      color:#7effd8;
-      font-size:0.82rem;
-    }
-
-    .stats-grid{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:18px;
-      margin-bottom:24px;
-    }
-
-    .stat-box{
-      padding:24px;
-      border-radius:24px;
-
-      background:rgba(255,255,255,0.04);
-      border:1px solid rgba(255,255,255,0.06);
-
-      transition:0.3s ease;
-    }
-
-    .stat-box:hover{
-      transform:translateY(-6px);
-      background:rgba(255,255,255,0.08);
-    }
-
-    .stat-box h2{
-      font-size:2.2rem;
-      margin-bottom:10px;
-    }
-
-    .stat-box span{
-      color:#b6bfd2;
-      font-size:0.92rem;
-    }
-
-    .chart-box{
-      height:120px;
-      border-radius:24px;
-
-      background:
-      linear-gradient(to top,
-      rgba(255, 0, 0, 0.12),
-      rgba(111, 0, 255, 0.04));
-
-      border:5px solid rgba(255,255,255,0.06);
-
-      position:relative;
-      overflow:hidden;
-    }
-
-/* =========================
-Realtime Dashboard
-========================= */
-
-    .chart-line{
-      position:absolute;
-      width:120%;
-      height:120%;
-      left:-10%;
-      top: 70px;%;
-
-      border-radius:50%;
-
-      border:2px solid rgba(0,208,255,0.4);
-    }
-
-/* =========================
-SECTION
-========================= */
-
-section{
-  padding:90px 7%;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d1d">
+<title>ANIIMS FAMILY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap"><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;color:#fff9ee;background:#070d1d}
+.scene{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:5rem 1rem;background:radial-gradient(ellipse at 73% 26%,#243657,transparent 58%),linear-gradient(#080d20,#122039 75%,#080e1c)}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.scene::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,#070d20ad 0%,#070d2044 48%,transparent 74%),linear-gradient(0deg,#05091499,transparent 32%)}
+.brand{position:absolute;top:clamp(1.25rem,4vw,3rem);left:clamp(1.25rem,5vw,4.5rem);font-size:.8rem;font-weight:750;letter-spacing:.24em}
+.brand span{color:#f7d99b}
+.center{position:relative;width:min(100%,56rem);display:grid;justify-items:center;text-align:center}
+.title{position:absolute;bottom:calc(100% + clamp(1.25rem,4vh,3rem));width:100%;margin:0;font:400 clamp(2.75rem,8vw,7.75rem)/.9 Georgia,serif;letter-spacing:-.065em;text-shadow:0 5px 25px #0009}
+#intro,#greeting{font:400 clamp(2.8rem,9vw,8rem)/1.12 "Great Vibes","Segoe Script","Brush Script MT",cursive;letter-spacing:0;color:#ffe4ac;text-shadow:0 0 26px #edab5666,0 4px 20px #000} @media(max-height:500px){#intro,#greeting{font-size:clamp(2rem,10vh,4.5rem)}} .title em{display:block;font-weight:400;color:#f5d79b}
+button{display:inline-flex;align-items:center;justify-content:center;gap:.75rem;min-height:56px;padding:.85rem 1.45rem;border:1px solid #ffe4b2;border-radius:100px;background:#f6d89d;color:#181424;font:750 .9rem system-ui,sans-serif;cursor:pointer;box-shadow:0 0 38px #f7c46c42;transition:background .2s,box-shadow .2s}
+button:hover{background:#ffebc9;box-shadow:0 0 48px #f7c46c70}
+button:focus-visible{outline:2px solid white;outline-offset:5px}
+button span{font-size:1.15rem}
+.actions{position:absolute;top:calc(100% + 1rem)} .visit{display:inline-flex;align-items:center;min-height:44px;padding:.65rem 1.15rem;border:1px solid #f5d79b88;border-radius:100px;background:#0c1428e6;color:#fff0cf;font-size:.87rem;font-weight:650;text-decoration:none} .visit:hover{background:#25324a} .visit:focus-visible{outline:2px solid #fff;outline-offset:4px} .title [hidden],.actions[hidden]{display:none}
+@media(max-height:500px){.title{font-size:clamp(2rem,8vh,3.2rem);bottom:calc(100% + .85rem)}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+.copyright{position:absolute;inset:auto 1rem max(1rem,env(safe-area-inset-bottom));margin:0;text-align:center;color:#e0e5f1;font-size:.75rem;text-shadow:0 1px 6px #000}
+#intro:not([hidden]){display:grid;justify-items:center;line-height:.97}
+.intro-first,.intro-second{display:block;white-space:nowrap;padding-inline:.22em}
+.intro-second{font-size:.91em;margin-top:.08em}
+.title:has(#intro:not([hidden])){bottom:calc(100% + clamp(1rem,3.5svh,2.5rem))}
+@media(max-height:500px){.title:has(#intro:not([hidden])){bottom:calc(100% + .75rem)}}
+
+body{background:#07091b;font-family:"arial",system-ui,sans-serif}
+.scene{background:radial-gradient(ellipse at 50% 75%,#211c43,transparent 58%),linear-gradient(#07091b,#10152e)}
+.aurora{position:absolute;inset:-24% -12% 25%;z-index:-3;pointer-events:none;opacity:.64;background:radial-gradient(ellipse at 34% 47%,#41e1b65e,transparent 47%),radial-gradient(ellipse at 72% 42%,#7970f170,transparent 47%);transform:rotate(-13deg);transition:opacity .7s,transform .7s}
+.lights-on .aurora{opacity:1;transform:rotate(-8deg) scale(1.12)}
+.scene::after{background:radial-gradient(ellipse at center,#07091b88,transparent 63%),linear-gradient(0deg,#060817ae,transparent 29%)}
+.brand{color:#d9e9f4}.brand span{color:#78f4d1}
+#intro:not([hidden]){font-family:Arial,sans-serif;font-size:clamp(2.6rem,10vw,8rem);line-height:.91;font-weight:700;letter-spacing:-.085em;color:#f4f8ff;text-shadow:0 0 44px #8ac9ff44}
+.intro-second{font-size:.58em;letter-spacing:.18em;text-transform:uppercase;color:#9bf6dd;margin-top:.31em;padding-left:.4em}
+#greeting{color:#eafff8;text-shadow:0 0 34px #5cf5c677,0 4px 20px #000}
+button{background:#a1f6df;border-color:#c5ffef;color:#09251f;box-shadow:0 0 42px #62ebc74d}
+button:hover{background:#d2fff1;box-shadow:0 0 50px #62ebc780}
+.visit{border-color:#acecda88;color:#d3fff3}
+@media(max-height:500px){#intro:not([hidden]){font-size:clamp(1.9rem,10vh,3.6rem)}}
+@media(prefers-reduced-motion:reduce){.aurora{transition:none}}
+
+@media(prefers-reduced-motion:no-preference){
+  .brand{animation:reveal .65s ease-out both}
+  #intro:not([hidden]) .intro-first{animation:reveal .65s .08s ease-out both}
+  #intro:not([hidden]) .intro-second{animation:reveal .65s .21s ease-out both}
+  .center button{animation:reveal .65s .35s ease-out both}
+  #greeting:not([hidden]){display:inline-block;animation:greeting-in .7s cubic-bezier(.2,.75,.25,1) both}
+  .actions:not([hidden]){animation:reveal .45s .24s ease-out both}
+  .aurora{animation:aurora-drift 14s ease-in-out infinite alternate}
 }
-
-.section-title{
-  font-size:45px;
-  text-align:center;
-  margin-bottom:15px;
-  font-weight:800;
-}
-
-.section-desc{
-  text-align:center;
-  color:#b9b9b9;
-  margin-bottom:60px;
-  font-size:18px;
-}
-
-/* =========================
-FOUNDERS
-========================= */
-
-.founders{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  gap:30px;
-}
-
-.founder-card{
-  background:rgba(255,255,255,0.05);
-  border-radius:25px;
-  padding:40px 30px;
-  text-align:center;
-  border:1px solid rgba(255,255,255,0.08);
-  transition:0.3s;
-}
-
-.founder-card:hover{
-  transform:translateY(-8px);
-  box-shadow:0 0 25px rgba(0,255,255,0.15);
-}
-
-.founder-card img{
-  width:120px;
-  height:120px;
-  border-radius:50%;
-  object-fit:cover;
-  margin-bottom:20px;
-  border:4px solid rgba(0,229,255,0.4);
-}
-
-.founder-card h3{
-  font-size:26px;
-  margin-bottom:10px;
-}
-
-.founder-card span{
-  color:#00e5ff;
-  font-weight:600;
-}
-
-    /* =========================
-    FOOTER
-    ========================= */
-
-    .footer{
-      padding-bottom:30px;
-    }
-
-    .footer-wrapper{
-      padding:80px 60px 34px;
-
-      border-radius:36px;
-
-      background:rgba(255,255,255,0.06);
-      border:1px solid rgba(255,255,255,0.08);
-
-      backdrop-filter:blur(20px);
-
-      box-shadow:
-      0 20px 70px rgba(0,0,0,0.25),
-      inset 0 1px 0 rgba(255,255,255,0.05);
-    }
-
-    .footer-top{
-      display:grid;
-      grid-template-columns:1.7fr 1fr 1fr 1fr;
-      gap:50px;
-      padding-bottom:60px;
-    }
-
-    .footer-brand h2{
-      font-size:2.4rem;
-      margin-bottom:18px;
-    }
-
-    .footer-brand p{
-      color:#b6bfd2;
-      line-height:1.9;
-      max-width:420px;
-      margin-bottom:30px;
-    }
-
-    .newsletter{
-      display:flex;
-      gap:14px;
-      flex-wrap:wrap;
-    }
-
-    .newsletter input{
-      flex:1;
-      min-width:180px;
-
-      padding:16px 18px;
-
-      border:none;
-      outline:none;
-
-      border-radius:18px;
-
-      background:rgba(255,255,255,0.06);
-      border:1px solid rgba(255,255,255,0.08);
-
-      color:#ffffff;
-    }
-
-    .newsletter button{
-      padding:16px 22px;
-
-      border:none;
-      cursor:pointer;
-
-      border-radius:18px;
-
-      background:linear-gradient(135deg,#00d0ff,#8a2eff);
-
-      color:#ffffff;
-      font-weight:700;
-
-      transition:0.3s ease;
-    }
-
-    .newsletter button:hover{
-      transform:translateY(-4px);
-    }
-
-    .footer-column h3{
-      margin-bottom:24px;
-      font-size:1rem;
-    }
-
-    .footer-links{
-      display:flex;
-      flex-direction:column;
-      gap:16px;
-    }
-
-    .footer-links a{
-      color:#b6bfd2;
-      transition:0.3s ease;
-      width:fit-content;
-    }
-
-    .footer-links a:hover{
-      color:#ffffff;
-      transform:translateX(5px);
-    }
-
-    .footer-bottom{
-      border-top:1px solid rgba(255,255,255,0.08);
-
-      padding-top:30px;
-
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:20px;
-      flex-wrap:wrap;
-    }
-
-    .footer-bottom p{
-      color:#95a2b8;
-      font-size:0.92rem;
-    }
-
-    .social-icons{
-      display:flex;
-      gap:14px;
-    }
-
-    .social-icons a{
-      width:48px;
-      height:48px;
-
-      border-radius:16px;
-
-      display:flex;
-      align-items:center;
-      justify-content:center;
-
-      background:rgba(255,255,255,0.05);
-      border:1px solid rgba(255,255,255,0.08);
-
-      transition:0.3s ease;
-    }
-
-    .social-icons a:hover{
-      background:linear-gradient(135deg,#00d0ff,#8a2eff);
-      transform:translateY(-4px);
-    }
-
-    /* =========================
-    RESPONSIVE
-    ========================= */
-
-    @media (max-width:1100px){
-
-      .hero-layout{
-        grid-template-columns:1fr;
-      }
-
-      .footer-top{
-        grid-template-columns:1fr 1fr;
-      }
-
-      .hero-content h1{
-        font-size:4.8rem;
-      }
-
-      .nav-menu{
-        position:absolute;
-        top:95px;
-        left:0;
-        width:100%;
-
-        flex-direction:column;
-        align-items:flex-start;
-
-        padding:30px 24px;
-        gap:28px;
-
-        border-radius:24px;
-
-        background:#101a2a;
-
-        opacity:0;
-        visibility:hidden;
-        transform:translateY(-10px);
-
-        transition:0.3s ease;
-      }
-
-      .nav-menu.active{
-        opacity:1;
-        visibility:visible;
-        transform:translateY(0);
-      }
-
-      .hamburger{
-        display:flex;
-      }
-
-      .primary-nav-btn{
-        display:none;
-      }
-    }
-
-    @media (max-width:650px){
-
-      .hero{
-        padding-top:160px;
-      }
-
-      .hero-content h1{
-        font-size:3.2rem;
-        letter-spacing:-2px;
-      }
-
-      .hero-content p{
-        font-size:0.95rem;
-      }
-
-      .stats-grid{
-        grid-template-columns:1fr;
-      }
-
-      .footer-wrapper{
-        padding:50px 28px 30px;
-      }
-
-      .footer-top{
-        grid-template-columns:1fr;
-      }
-
-      .footer-bottom{
-        flex-direction:column;
-        align-items:flex-start;
-      }
-    }
-
-  </style>
+@keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes greeting-in{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes aurora-drift{from{background-position:0 50%}to{background-position:100% 50%}}
+.aurora{background-size:135% 110%}
+</style>
 </head>
 <body>
-
-  <!-- =========================
-  BACKGROUND
-  ========================= -->
-
-  <div class="bg-grid"></div>
-
-  <div class="gradient-orb orb-1"></div>
-  <div class="gradient-orb orb-2"></div>
-  <div class="gradient-orb orb-3"></div>
-
-  <!-- =========================
-  NAVBAR
-  ========================= -->
-
-  <header class="navbar">
-
-    <div class="container">
-
-      <div class="nav-wrapper">
-
-        <a href="#" class="logo">
-
-          <div class="logo-icon">
-            
-          </div>
-
-          ANIIMS FAMILY
-
-        </a>
-
-        <nav>
-
-          <ul class="nav-menu" id="navMenu">
-
-            <li><a href="index.html" class="nav-link">Home</a></li>
-            <li><a href="https://shamalmilinda.github.io/8DANIIMS.github.io/" class="nav-link">8D Aniims</a></li>
-            <li><a href="https://shamalmilinda.github.io/VISUAL-ANIIMS/" class="nav-link">Visual Aniims</a></li>
-            <li><a href="https://shamalmilinda.github.io/ANTIVISUAL-ENGINE/" class="nav-link">AI Aniims</a></li>
-            <!--<li><a href="under repiar.html" class="nav-link">Contact</a></li>-->
-
-          </ul>
-
-        </nav>
-
-        <div class="nav-actions">
-<!--⌘-->
-          <div class="glass-btn"></div>
-
-          <a href="under repiar.html" class="primary-nav-btn">
-            Launch Engine
-          </a>
-
-          <div class="hamburger" id="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </header>
-
-  <!-- =========================
-  HERO
-  ========================= -->
-
-  <section class="hero">
-
-    <div class="container">
-
-      <div class="hero-layout">
-
-        <!-- LEFT -->
-
-        <div class="hero-content">
-
-          <div class="hero-badge">
-
-            <div class="pulse-dot"></div>
-
-            Multi Experience Platform
-
-            <div class="pulse-dot"></div>
-
-          </div>
-
-          <h1>
-
-            3D Modeling<br>
-            <span>Antivisual Engine</span><br>
-            8D Audio
-
-          </h1>
-
-          <p>
-
-            Welcome to the <b>Aniims Family</b> website. We provide professional 3D modeling and 3D animation services for your creative projects. Through our platform, you can also download high quality images created with our own AI engine <b>(Antivisual Engine)</b>. In addition you can listen to immersive 8D audio tracks and download them anytime. You can also download high quality phone wallpapers from our <b>Visual Aniims</b> collection.
-
-          </p>
-
-          <div class="hero-buttons">
-
-            <a href="https://www.youtube.com/channel/UCBcRB10kwgeylmWTBaP56dg" class="hero-primary">
-              Youtube
-            </a>
-
-            <a href="https://shamalmilinda.github.io/8DANIIMS.github.io/link_1/Dark%20Thunder.html" class="hero-secondary">
-              Wallpapers
-            </a>
-
-          </div>
-
-        </div>
-
-        <!-- RIGHT -->
-
-        <div class="dashboard-card">
-
-          <div class="dashboard-header">
-
-            <h3>Realtime Dashboard</h3>
-
-            <div class="live-badge">
-             ● Live
-            </div>
-
-          </div>
-
-          <div class="stats-grid">
-
-            <div class="stat-box">
-              <h2>31</h2>
-              <span>Monthly Users</span>
-            </div>
-
-            <div class="stat-box">
-              <h2>15%</h2>
-              <span>Growth Rate</span>
-            </div>
-
-            <div class="stat-box">
-              <h2>124+</h2>
-              <span>Enterprise Clients</span>
-            </div>
-
-            <div class="stat-box">
-              <h2>9&nbsp;</h2>
-              <span>Average Rating</span>
-            </div>
-
-          </div>
-
-          <div class="chart-box">
-            <div class="chart-line"></div>
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-<!-- FOUNDERS -->
-
-<section id="founders">
-
-  <h2 class="section-title">FOUNDERS</h2>
-
-  <p class="section-desc">
-    The creative minds behind <b>ANIIMS FAMILY</b>
-  </p>
-
-  <div class="founders">
-
-    <div class="founder-card">
-      <img src="shamal.jpg" alt="">
-
-      <h3>Shamal Punchihewa</h3>
-
-      <span>B.Tech Multimedia and Web Technology [UG].</span><br>
-      <!--<font size="3" color="B7B6FF">B.Tech Multimedia and Web Technology [UG].</font><br>-->
-      <font size="2">Founder of Visual aniims, Aniims Studio, <br>8D Aniims, AI Aniims.</font><br>
-      <font size="2">Antivisual Engine Designer & Developer.</font>
-      <!--<span>Founder of Visual aniims, Aniims Studio, </span>-->
-      
-    </div>
-
-    <div class="founder-card">
-      <img src="roshan.jpg" alt="">
-
-      <h3>Roshan Punchihewa</h3>
-      <!--<font size="3" color="B7B6FF">BEng (Hons) Civil Engineering.</font><br>
-      <font size="3" color="B7B6FF">NDES (Civil, sp. Building & Structural Engineering).</font><br>-->
-      <span>BEng (Hons) Civil Engineering.</span><br>
-      <span>NDES (Civil, sp. Building & Structural Engineering).</span><br>
-      <font size="2">Founder of Archi Aniims & CO - Founder of Visual aniims, Aniims Studio, 8D Aniims, AI Aniims.</font><br>
-      <!--<span>Founder of Visual aniims, Aniims Studio, </span>-->
-
-    </div>
-
+<main class="scene">
+  <div class="aurora" aria-hidden="true"></div><canvas aria-hidden="true"></canvas>
+  <div class="brand">ANIIMS FAMILY</div>
+  <div class="center">
+    <h1 class="title" aria-live="polite"><span id="intro"><span class="intro-first"></span><span class="intro-second"></span></span><span id="greeting" hidden>Merry Christmas</span></h1>
+    <button type="button" aria-pressed="false">LIGHT ON</button>
+    <div class="actions" hidden><a class="visit" href="main.html">Visit website</a></div>
   </div>
+  <footer class="copyright">&copy; 2026 ANIIMS FAMILY. All rights reserved.</footer>
+</main>
+<script>
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const button = document.querySelector("button");
+const intro = document.querySelector('#intro');
+const greeting = document.querySelector('#greeting');
+const actions = document.querySelector('.actions');
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+let width, height, lit = false, frame, litAt = 0;
+const stars = Array.from({length: 180}, () => [Math.random(), Math.random(), Math.random()]);
+const snow = Array.from({length: 75}, () => [Math.random(), Math.random(), Math.random()]);
+const lights = Array.from({length: 62}, () => [Math.random(), Math.random(), Math.random()]).sort((a, b) => b[1] - a[1]);
 
-</section>
+function glow(x, y, radius, color) {
+  const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+  gradient.addColorStop(0, color);
+  gradient.addColorStop(1, "transparent");
+  ctx.fillStyle = gradient;
+  ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+}
 
-  <!-- =========================
-  FOOTER
-  ========================= -->
+function dot(x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fill();
+}
 
-  <footer class="footer">
+function pine(x, base, size, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x - size * .019, base - size * .13, size * .038, size * .13);
+  for (let tier = 5; tier >= 0; tier--) {
+    const top = base - size + tier * size * .12;
+    const spread = size * (.10 + tier * .029);
+    ctx.beginPath();
+    ctx.moveTo(x, top);
+    ctx.quadraticCurveTo(x + spread * .36, top + size * .20, x + spread, top + size * .30);
+    ctx.quadraticCurveTo(x, top + size * .34, x - spread, top + size * .30);
+    ctx.quadraticCurveTo(x - spread * .36, top + size * .20, x, top);
+    ctx.fill();
+  }
+}
 
-    <div class="container">
+function draw(time) {
+  const seconds = time / 1000;
+  ctx.clearRect(0, 0, width, height);
+  for (const [x, y, s] of stars) {
+    dot(x * width, y * height * .81, .35 + s ** 4, "rgba(231,240,255," + (.19 + s * (.36 + .13 * Math.sin(seconds * (1 + x) + y * 40))) + ")");
+  }
 
-      <div class="footer-wrapper">
+  const moonX = width * .83;
+  const moonY = height * .19;
+  const moon = Math.min(width * .07, height * .055, 44);
+  glow(moonX, moonY, moon * 3.5, "#afc8fd49");
+  dot(moonX, moonY, moon, "#e6eeff");
+  for (const [x, y, s] of stars.slice(0, 23)) {
+    const angle = x * Math.PI * 2;
+    const distance = Math.sqrt(y) * moon * .78;
+    glow(moonX + Math.cos(angle) * distance, moonY + Math.sin(angle) * distance, 2 + s * moon * .19, "#a4b6d449");
+  }
 
-        <div class="footer-top">
-
-          <!-- Brand -->
-
-          <div class="footer-brand">
-
-            <h2>ANIIMS FAMILY</h2>
-
-            <p>
-
-              Day Dreamer Night Thinker.
-
-            </p>
-
-            <div class="newsletter">
-
-              <input type="email" placeholder="Enter your email">
-
-              <button>
-                Subscribe
-              </button>
-
-            </div>
-
-          </div>
-
-          <!-- Company-->
-
-          <div class="footer-column">
-
-            <h3>Follow Us</h3>
-
-            <div class="footer-links">
-
-              <a href="https://www.youtube.com/channel/UCBcRB10kwgeylmWTBaP56dg">Youtube</a>
-              <a href="https://www.artstation.com/shamalmilinda7">Artstation</a>
-              <a href="https://www.deviantart.com/antivisual-engine">Deviantart</a>
-              <a href="https://ko-fi.com/antivisual_engine">Ko-Fi</a>
-              <a href="https://www.shutterstock.com/g/VISUAL++ANIIMS">Shutter Stock</a>
-              <a href="https://stock.adobe.com/lk/contributor/211666020/AI%20ANIIMS">Adobe Stock</a>
-              <a href="https://www.facebook.com/profile.php?id=100092211406612&mibextid=ZbWKwL">Facebook</a>
-
-            </div>
-
-          </div>
-
-          <!-- Products -->
-
-          <div class="footer-column">
-
-            <h3>Products Download</h3>
-
-            <div class="footer-links">
-
-              <a href="https://shamalmilinda.github.io/8DANIIMS.github.io/link_1/Dark%20Thunder.html">Phone Wallpapers</a>
-              <a href="https://shamalmilinda.github.io/AI-ANIIMS-IMAGE-BUNDLE/">AI Image Bundles</a>
-              <a href="https://shamalmilinda.github.io/AI-ANIIMS-IMAGE-PROMPT/">AI Prompt Bundles</a>
-              <a href="https://shamalmilinda.github.io/8DANIIMS.github.io/author.html">8D Audios</a>
-
-            </div>
-
-          </div>
-
-          <!-- Contact -->
-
-          <div class="footer-column">
-
-            <h3>Contact us</h3>
-
-            <div class="footer-links">
-
-              <a href="#">visualaniims23@gmail.com</a>
-              <a href="#">+94 75 214 3840</a>
-              <a href="#">+94 71 307 5604</a>
-              <a href="#">+94 75 074 3321</a>
-              <a href="#">+94 70 453 2818</a>
-              <a href="#">Kurunegala, Sri Lanka.</a>
-
-            </div>
-
-          </div>
-
-        </div>
-
-        <!-- Bottom -->
-
-        <div class="footer-bottom">
-
-          <p>
-            © 2026 ANIIMS FAMILY. All rights reserved.
-          </p>
-
-          <!--<div class="social-icons">
-
-            <a href="#">FA</a>
-            <a href="#">IG</a>
-            <a href="#">TW</a>
-            <a href="#">LN</a>
-
-          </div>-->
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </footer>
-
-  <!-- =========================
-  JAVASCRIPT
-  ========================= -->
-
-  <script>
-
-    const hamburger = document.getElementById("hamburger");
-    const navMenu = document.getElementById("navMenu");
-
-    hamburger.addEventListener("click", () => {
-      navMenu.classList.toggle("active");
+  for (let layer = 0; layer < 3; layer++) {
+    const base = height * (.84 + layer * .068);
+    ctx.fillStyle = ["#222644", "#151a35", "#0a1024"][layer];
+    ctx.beginPath();
+    ctx.moveTo(0, base);
+    for (let x = 0; x <= width + 24; x += 24) {
+      const slope = Math.sin(x / width * 10 + layer) * height * .038;
+      ctx.lineTo(x, base + slope);
+    }
+    ctx.lineTo(width, height);
+    ctx.lineTo(0, height);
+    ctx.fill();
+    stars.slice(layer * 24, layer * 24 + 24).forEach(([x, y]) => {
+      const ground = base + Math.sin(x * 10 + layer) * height * .038;
+      pine(x * width, ground + 8, height * (.045 + y * .16), ["#182b43", "#102137", "#0a1728"][layer]);
     });
+  }
 
-  </script>
+  const treeX = width * (width < 600 ? .78 : .81);
+  const treeBase = height * .94;
+  const treeSize = Math.min(height * .44, width * .85);
+  if (lit) glow(treeX, treeBase - treeSize * .42, treeSize * .72, "#e5a34134");
+  pine(treeX, treeBase, treeSize, "#0a1e29");
 
+  if (lit) {
+    const progress = motion.matches ? 1 : Math.max(0, Math.min(1, (time - litAt) / 1150));
+    for (const [x, y, s] of lights.slice(0, Math.ceil(progress * lights.length))) {
+      const depth = .19 + y * .72;
+      const bulbX = treeX + (x - .5) * depth * treeSize * .43;
+      const bulbY = treeBase - treeSize + depth * treeSize;
+      const radius = 4 + s * 3 + Math.sin(seconds * 1.7 + x * 20) * 1.5;
+      glow(bulbX, bulbY, radius, s > .83 ? "#ff8a7799" : "#ffd481aa");
+      dot(bulbX, bulbY, .7 + s * 1.2, s > .83 ? "#ffc2a6" : "#fff0af");
+    }
+    ctx.globalAlpha = Math.max(0, (progress - .72) / .28);
+    const starY = treeBase - treeSize;
+    glow(treeX, starY, 36, "#ffe3a9bb");
+    ctx.font = "24px Georgia";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#fff4c9";
+    ctx.fillText("✦", treeX, starY);
+    ctx.globalAlpha = 1;
+  }
+  const snowOpacity = lit ? .6 : .38;
+  for (const [x, y, s] of snow) {
+    const depth = s < .55 ? .24 : s < .88 ? .58 : 1;
+    const fall = (y + seconds * (.012 + depth * .055)) % 1;
+    dot(x * width + Math.sin(seconds + y * 25) * (5 + depth * 22), fall * height, .3 + depth * 1.9, "rgba(240,246,255," + snowOpacity * (s * .7 + .3) + ")");
+  }
+}
+
+function render(time) {
+  draw(motion.matches ? 0 : time);
+  if (!motion.matches) frame = requestAnimationFrame(render);
+}
+
+function resize() {
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  width = canvas.clientWidth;
+  height = canvas.clientHeight;
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  draw(motion.matches ? 0 : performance.now());
+}
+
+button.addEventListener("click", () => {
+  lit = !lit;
+  litAt = performance.now();
+  document.querySelector(".scene").classList.toggle("lights-on", lit);
+  button.setAttribute("aria-pressed", String(lit));
+  intro.hidden = lit;
+  greeting.hidden = !lit;
+  actions.hidden = !lit;
+  if (motion.matches) draw(0);
+});
+
+addEventListener("resize", resize);
+motion.addEventListener("change", () => {
+  cancelAnimationFrame(frame);
+  render(performance.now());
+});
+resize();
+render(performance.now());
+</script>
 </body>
 </html>
+
